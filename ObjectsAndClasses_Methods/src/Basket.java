@@ -4,6 +4,7 @@ public class Basket {
     private String items = "";
     private int totalPrice = 0;
     private int limit;
+    private double totalWeight = 0;
 
     public Basket() {
         increaseCount(1);
@@ -53,6 +54,11 @@ public class Basket {
             count + " шт. - " + price;
         totalPrice = totalPrice + count * price;
     }
+    public void add(String name, int price, int count, double weight){
+        items = items + "\n" + name + " - " + count + " шт. - " + price + " - " + weight;
+        totalWeight = totalWeight + count * weight;
+
+    }
 
     public void clear() {
         items = "";
@@ -62,6 +68,7 @@ public class Basket {
     public int getTotalPrice() {
         return totalPrice;
     }
+    public double getTotalWeight(){return totalWeight;}
 
     public boolean contains(String name) {
         return items.contains(name);
