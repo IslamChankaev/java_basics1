@@ -23,11 +23,11 @@ public class Basket {
         this.totalPrice = totalPrice;
     }
 
-    public static int getCount() {
+    public int getCount() {
         return count;
     }
 
-    public static void increaseCount(int count) {
+    public void increaseCount(int count) {
         Basket.count = Basket.count + count;
     }
 
