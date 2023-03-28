@@ -1,12 +1,12 @@
 public class Arithmetic {
-    private static String sum = "";
-    private static String work = "";
-    private static String max = "";
-    private static String min = "";
-    public static int i = 65;
-    public static int f = 78;
+    private String sum = "";
+    private String work = "";
+    private String max = "";
+    private String min = "";
+    public int i = 65;
+    public int f = 78;
 
-    public static void main(String[] args){
+    public void main(String[] args){
         setSum();
         print("Сумма");
         clear();
@@ -19,41 +19,41 @@ public class Arithmetic {
         setMin();
         print("Минимальное");
     }
-    public static void setSum(){
+    public void setSum(){
         sum = sum + (i + f);
 
     }
-    public static void setWork(){
+    public void setWork(){
 
         work = work + (i * f);
     }
-    public static void setMax(){
+    public void setMax(){
         if(i > f){
             max = max + i;
         }else {
             max = max + f;
         }
     }
-    public static void setMin(){
+    public void setMin(){
         if(i < f){
             max = max + i;
         }else {
             max = max + f;
         }
     }
-    public static void clear(){
+    public void clear(){
         sum = "";
     }
-    public static void clear1(){
+    public void clear1(){
         sum = "";
         work = "";
     }
-    public static void clear2(){
+    public void clear2(){
         sum = "";
         work = "";
         max = "";
     }
-    public static void print(String title){
+    public void print(String title){
         System.out.println(title);
         System.out.println(sum);
         System.out.println(work);
