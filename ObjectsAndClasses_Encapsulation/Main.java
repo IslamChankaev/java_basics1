@@ -2,12 +2,12 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
-  //      Elevator elevator = new Elevator(-3 , 26);
-  //      while (true) {
-  //          System.out.print("Введите номер этажа: ");
-  //          int floor = new Scanner (System.in).nextInt();
-  //          elevator.move(floor);
-  //      }
+        //      Elevator elevator = new Elevator(-3 , 26);
+        //      while (true) {
+        //          System.out.print("Введите номер этажа: ");
+        //          int floor = new Scanner (System.in).nextInt();
+        //          elevator.move(floor);
+        //      }
 
 
         Demensions box = new Demensions(0.3,0.6,0.7);
