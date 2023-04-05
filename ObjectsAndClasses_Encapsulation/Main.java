@@ -10,10 +10,10 @@ public class Main {
         //      }
 
 
-        Demensions box = new Demensions(0.3,0.6,0.7);
-        Demensions newBox =box.setLength(0.5);
+        Dimensions box = new Dimensions(0.3,0.6,0.7);
+        Dimensions newBox =box.setLength(0.5);
         cargo cargo = new cargo(box,6,"не знаю",true,"g6yg5r6",true);
-        cargo newBoxCargo = cargo.setDemensions(newBox);
+        cargo newBoxCargo = cargo.setDimensions(newBox);
         cargo newCargo = cargo.setAddress("так же не заю");
         cargo newWight = newCargo.setWeight(57);
         System.out.println(cargo);
