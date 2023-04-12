@@ -1,10 +1,14 @@
 public class Basket {
 
-    private static int count = 0;
+    private static int count;
     private String items = "";
-    private int totalPrice = 0;
+    private static int totalPrice;
     private int limit;
-    private double totalWeight = 0;
+    private double totalWeight;
+    public static int totalCount;
+    public static int averagePrise;
+    public static int averageBasketPrice;
+    public static int quantityBasket = 3;
 
     public Basket() {
         increaseCount(1);
@@ -23,16 +27,17 @@ public class Basket {
         this.totalPrice = totalPrice;
     }
 
-    public int getCount() {
+    public static int getCount() {
         return count;
     }
 
-    public void increaseCount(int count) {
+    public static int increaseCount(int count) {
         Basket.count = Basket.count + count;
+        return count;
     }
 
     public void add(String name, int price) {
-        add(name, price, 1);
+        add(name, price,count);
     }
 
     public void add(String name, int price, int count) {
@@ -53,7 +58,15 @@ public class Basket {
         items = items + "\n" + name + " - " +
             count + " шт. - " + price;
         totalPrice = totalPrice + count * price;
+        totalCount += count;
+        averagePrise = totalPrice / totalCount;
+        averageBasketPrice = totalPrice / quantityBasket;
+
+
     }
+
+
+
     public void add(String name, int price, int count, double weight){
         items = items + "\n" + name + " - " + count + " шт. - " + price + " - " + weight;
         totalWeight = totalWeight + count * weight;
@@ -80,6 +93,15 @@ public class Basket {
             System.out.println("Корзина пуста");
         } else {
             System.out.println(items);
+            System.out.println("Общая стоимость");
+            System.out.println(totalPrice);
+            System.out.println("Общее количество");
+            System.out.println(totalCount);
+            System.out.println("Средняя стоимость товаров");
+            System.out.println(averagePrise);
+            System.out.println("Средняя стоимость корзин");
+            System.out.println(averageBasketPrice);
+
         }
     }
 }
