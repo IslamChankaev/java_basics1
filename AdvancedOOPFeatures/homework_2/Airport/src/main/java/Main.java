@@ -1,6 +1,7 @@
 import com.skillbox.airport.Airport;
 import com.skillbox.airport.Flight;
 import com.skillbox.airport.Terminal;
+import net.sf.saxon.trans.SymbolicName;
 
 import java.util.Collection;
 import java.util.Date;
@@ -15,12 +16,17 @@ public class Main {
     }
 
     public static List<Flight> findPlanesLeavingInTheNextTwoHours(Airport airport) {
+        Stream<Terminal> terminalStream = airport.getTerminals().stream();
         Date date = new Date();
-        date.setTime(date.getTime() + 7_200_000);
-        return airport.getTerminals().stream().map(Terminal::getFlights)
-                .flatMap(Collection::stream)
+        date.setHours((date.getHours()));
+        Date date1 = new Date();
+        date1.setHours(date1.getHours() + 2);
+        List<Flight> flights = terminalStream.map(Terminal::getFlights)
+                .flatMap(Collection :: stream)
                 .filter(flight -> flight.getType().equals(Flight.Type.DEPARTURE))
-                .filter(flight -> flight.getDate().before(date))
+                .filter(flight -> flight.getDate().after(date))
+                .filter(flight -> flight.getDate().before(date1))
                 .collect(Collectors.toList());
+        return flights;
     }
 }
