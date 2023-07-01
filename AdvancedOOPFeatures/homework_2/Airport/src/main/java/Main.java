@@ -2,8 +2,6 @@ import com.skillbox.airport.Airport;
 import com.skillbox.airport.Flight;
 import com.skillbox.airport.Terminal;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
@@ -17,14 +15,12 @@ public class Main {
     }
 
     public static List<Flight> findPlanesLeavingInTheNextTwoHours(Airport airport) {
-        Stream<Terminal> terminalStream = airport.getTerminals().stream();
         Date date = new Date();
-        date.setHours((date.getHours() + 2));
-        List<Flight> flights = terminalStream.map(Terminal::getFlights)
+        date.setTime(date.getTime() + 7_200_000);
+        return airport.getTerminals().stream().map(Terminal::getFlights)
                 .flatMap(Collection::stream)
                 .filter(flight -> flight.getType().equals(Flight.Type.DEPARTURE))
                 .filter(flight -> flight.getDate().before(date))
                 .collect(Collectors.toList());
-        return flights;
     }
 }
