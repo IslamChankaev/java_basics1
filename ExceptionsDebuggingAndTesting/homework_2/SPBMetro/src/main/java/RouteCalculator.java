@@ -1,9 +1,5 @@
 import core.Station;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class RouteCalculator {
     private final StationIndex stationIndex;
@@ -17,12 +13,12 @@ public class RouteCalculator {
 
     public List<Station> getShortestRoute(Station from, Station to) {
         List<Station> route = getRouteOnTheLine(from, to);
-        if (route != null) {
+        if (route != null && route.isEmpty()){
             return route;
         }
 
         route = getRouteWithOneConnection(from, to);
-        if (route != null) {
+        if (route != null && route.isEmpty()) {
             return route;
         }
 
@@ -149,3 +145,8 @@ public class RouteCalculator {
         return route;
     }
 }
+
+
+
+
+

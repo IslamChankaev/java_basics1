@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class WrongAmount extends Exception{
     private String er;
     private String getEr(){return er;}
@@ -6,3 +10,4 @@ public class WrongAmount extends Exception{
         er = error;
     }
 }
+
