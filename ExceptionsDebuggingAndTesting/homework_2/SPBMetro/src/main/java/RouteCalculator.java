@@ -28,7 +28,7 @@ public class RouteCalculator {
 
     public static double calculateDuration(List<Station> route) {
         double duration = 0;
-        Station previousStation = null;
+            Station previousStation = null;
         for (int i = 0; i < route.size(); i++) {
             Station station = route.get(i);
             if (i > 0) {

@@ -11,7 +11,7 @@ public class RouteCalculatorTest extends TestCase {
     private StationIndex stationIndex = new StationIndex();
     private List<Station> shortRoute = new ArrayList<>();
     private RouteCalculator routeCalculator = new RouteCalculator(stationIndex);
-    public List<Station> stations = new ArrayList<>();
+    protected List<Station> stations = new ArrayList<>();
     private List<Station> shortRouteAlongTheLine = new ArrayList<>();
     private List<Station> shortRouteAlongWithOneTransfer = new ArrayList<>();
 
