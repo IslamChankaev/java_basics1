@@ -2,18 +2,17 @@ import core.Line;
 import core.Station;
 import junit.framework.TestCase;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class RouteCalculatorTest extends TestCase {
     private List<Station> route;
     private StationIndex stationIndex = new StationIndex();
     private List<Station> shortRoute = new ArrayList<>();
     private RouteCalculator routeCalculator = new RouteCalculator(stationIndex);
-    protected List<Station> stations = new ArrayList<>();
+    private List<Station> stations = new ArrayList<>();
     private List<Station> shortRouteAlongTheLine = new ArrayList<>();
     private List<Station> shortRouteAlongWithOneTransfer = new ArrayList<>();
+    private List<Station> shortRouteAlongWithTwoTransfer = new ArrayList<>();
 
 
 @Override
@@ -38,16 +37,6 @@ public class RouteCalculatorTest extends TestCase {
         stationIndex.addLine(line2);
         stationIndex.addLine(line3);
 
-        stationIndex.addStation(station1);
-        stationIndex.addStation(station2);
-        stationIndex.addStation(station3);
-        stationIndex.addStation(station4);
-        stationIndex.addStation(station5);
-        stationIndex.addStation(station6);
-        stationIndex.addStation(station7);
-        stationIndex.addStation(station8);
-        stationIndex.addStation(station9);
-
         line1.addStation(station1);
         line1.addStation(station2);
         line1.addStation(station3);
@@ -58,6 +47,15 @@ public class RouteCalculatorTest extends TestCase {
         line3.addStation(station8);
         line3.addStation(station9);
 
+        stationIndex.addStation(station1);
+        stationIndex.addStation(station2);
+        stationIndex.addStation(station3);
+        stationIndex.addStation(station4);
+        stationIndex.addStation(station5);
+        stationIndex.addStation(station6);
+        stationIndex.addStation(station7);
+        stationIndex.addStation(station8);
+        stationIndex.addStation(station9);
 
         stationIndex.addConnection(Arrays.asList(station2, station4));
         stationIndex.addConnection(Arrays.asList(station5, station8));
@@ -70,10 +68,18 @@ public class RouteCalculatorTest extends TestCase {
         shortRouteAlongTheLine.add(station2);
         shortRouteAlongTheLine.add(station3);
 
+
         shortRouteAlongWithOneTransfer.add(station1);
         shortRouteAlongWithOneTransfer.add(station2);
         shortRouteAlongWithOneTransfer.add(station4);
         shortRouteAlongWithOneTransfer.add(station5);
+
+        shortRouteAlongWithTwoTransfer.add(station1);
+        shortRouteAlongWithTwoTransfer.add(station2);
+        shortRouteAlongWithTwoTransfer.add(station4);
+        shortRouteAlongWithTwoTransfer.add(station5);
+        shortRouteAlongWithTwoTransfer.add(station8);
+
 
 
     }
@@ -97,4 +103,14 @@ public class RouteCalculatorTest extends TestCase {
                 stationIndex.getStation("Станция 5"));
         assertEquals(stations, shortRouteAlongWithOneTransfer);
     }
+    public void testGetShortestCalculatorWithTwoTransfer(){
+    stations.clear();
+    stations = routeCalculator.getShortestRoute((stationIndex.getStation("Станция 1")),
+            stationIndex.getStation("Станция 8"));
+    assertEquals(stations,shortRouteAlongWithTwoTransfer);
+    }
 }
+
+
+
+

@@ -13,12 +13,12 @@ public class RouteCalculator {
 
     public List<Station> getShortestRoute(Station from, Station to) {
         List<Station> route = getRouteOnTheLine(from, to);
-        if (route != null && route.isEmpty()){
+        if (route != null && !route.isEmpty()){
             return route;
         }
 
         route = getRouteWithOneConnection(from, to);
-        if (route != null && route.isEmpty()) {
+        if (route != null && !route.isEmpty()) {
             return route;
         }
 
@@ -28,7 +28,7 @@ public class RouteCalculator {
 
     public static double calculateDuration(List<Station> route) {
         double duration = 0;
-            Station previousStation = null;
+        Station previousStation = null;
         for (int i = 0; i < route.size(); i++) {
             Station station = route.get(i);
             if (i > 0) {
