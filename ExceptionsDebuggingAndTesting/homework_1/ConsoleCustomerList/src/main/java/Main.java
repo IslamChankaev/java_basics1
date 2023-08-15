@@ -1,6 +1,6 @@
-import org.junit.platform.commons.logging.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import java.util.Scanner;
-import java.util.logging.LogManager;
 
 public class Main {
     private static final String ADD_COMMAND = "add Василий Петров " +
@@ -18,7 +18,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         CustomerStorage executor = new CustomerStorage();
 
-        logger = LogManager.getRootLogger;
+        logger = LogManager.getRootLogger();
 
         while (true) {
             String command = scanner.nextLine();
@@ -36,15 +36,15 @@ public class Main {
                 System.out.println(helpText);
                 } else {
                 System.out.println(COMMAND_ERROR);
+                logger.info(command);
                 }
             }
             catch (Exception ex){
                 System.out.println(ex.getMessage());
+                logger.error(ex);
+
             }
         }
-    }
-
-    private static class LogManager {
     }
 }
 

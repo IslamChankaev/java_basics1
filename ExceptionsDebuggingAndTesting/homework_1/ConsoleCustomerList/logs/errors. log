@@ -1,0 +1,3 @@
+2023/08/15 12:45:08 [main] ERROR 44ogger {36} java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4
+2023/08/15 12:46:03 [main] ERROR 44ogger {36} WrongAmount: Wrong Format
+2023/08/15 12:47:40 [main] ERROR 44ogger {36} WrongAmount: Wrong Format

@@ -12,13 +12,13 @@ public class CustomerStorage {
     }
 
     public void addCustomer(String data) throws WrongAmount {
-        final int INDEX_NAME = 0;
-        final int INDEX_SURNAME = 1;
-        final int INDEX_EMAIL = 2;
-        final int INDEX_PHONE = 3;
+        final int INDEX_NAME = 1;
+        final int INDEX_SURNAME = 2;
+        final int INDEX_EMAIL = 3;
+        final int INDEX_PHONE = 4;
 
         String[] components = data.split("\\s+");
-        if (components.length != 4){
+        if (components.length != 5){
             throw new WrongAmount("Wrong Format","incorrect customer details");
         }
         if (components [INDEX_SURNAME]. matches (regexEmail)) {
