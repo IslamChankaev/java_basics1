@@ -11,14 +11,12 @@ public class Main {
             COMMAND_EXAMPLES;
     private static final String helpText = "Command examples:\n" + COMMAND_EXAMPLES;
 
-    private static Logger logger;
+    private static Logger logger = LogManager.getRootLogger();
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
         CustomerStorage executor = new CustomerStorage();
-
-        logger = LogManager.getRootLogger();
 
         while (true) {
             String command = scanner.nextLine();
