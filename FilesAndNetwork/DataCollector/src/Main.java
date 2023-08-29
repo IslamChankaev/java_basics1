@@ -10,8 +10,7 @@ import java.util.List;
 public class Main {
     public static void main(String[] args){
         HTMLParse parse = new HTMLParse();
-
-        System.out.println(parse.metro());
+        parse.metro().forEach(System.out::println);
 
     }
 

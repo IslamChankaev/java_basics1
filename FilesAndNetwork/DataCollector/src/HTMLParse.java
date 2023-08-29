@@ -3,7 +3,6 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
-import javax.sound.sampled.Line;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +10,6 @@ public class HTMLParse {
     public List<Station> metro() {
         Document document = Jsoup.parse("code.html");
         ArrayList<Station> stations = new ArrayList<>();
-
 
         Elements elements = document.select("div.js-metro-stations");
         elements.forEach(element -> {
@@ -26,10 +24,10 @@ public class HTMLParse {
             station.setHasConnection(hasConnection);
             stations.add(station);
             }
+
         });
        return stations;
     }
-
     private boolean hasConnection(Element element) {
         Elements icons = element.select("span.t-icon-metroln");
         for (Element icon : icons){
@@ -40,5 +38,6 @@ public class HTMLParse {
         }
         return false;
     }
+
 
 }
