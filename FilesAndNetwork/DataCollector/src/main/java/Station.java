@@ -3,7 +3,7 @@ public class Station {
     private String nameStation;
     private String numberLine;
     private String dateOpen;
-    private String depthStation;
+    private String depth;
 
 
 
@@ -13,7 +13,7 @@ public class Station {
         this.nameStation = nameStation;
         this.numberLine = numberLine;
         this.dateOpen = dateOpen;
-        this.depthStation = depthStation;
+        this.depth = depth;
     }
 
     public void setNameStation(String nameStation) {
@@ -28,8 +28,8 @@ public class Station {
         this.dateOpen = dateOpen;
     }
 
-    public void setDepthStation(String depthStation) {
-        this.depthStation = depthStation;
+    public void setDepth(String depth) {
+        this.depth = depth;
     }
 
     public void setHasConnection(boolean hasConnection) {
@@ -48,8 +48,8 @@ public class Station {
         return dateOpen;
     }
 
-    public String getDepthStation() {
-        return depthStation;
+    public String getDepth() {
+        return depth;
     }
 
     public boolean getHasConnection() {
@@ -62,7 +62,7 @@ public class Station {
                 "nameStation='" + nameStation + '\'' +
                 ", numberLine='" + numberLine + '\'' +
                 ", dateOpen='" + dateOpen + '\'' +
-                ", depthStation='" + depthStation + '\'' +
+                ", depthStation='" + depth + '\'' +
                 '}';
     }
 

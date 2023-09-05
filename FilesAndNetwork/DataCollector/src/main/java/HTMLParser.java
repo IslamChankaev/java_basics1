@@ -6,7 +6,7 @@ import org.jsoup.select.Elements;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HTMLParse {
+public class HTMLParser {
     public List<Station> metro() {
         Document document = Jsoup.parse("code.html");
         ArrayList<Station> stations = new ArrayList<>();
