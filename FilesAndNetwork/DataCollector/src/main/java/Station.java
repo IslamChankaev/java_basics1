@@ -1,69 +1,21 @@
 
 public class Station {
-    private String nameStation;
-    private String numberLine;
-    private String dateOpen;
-    private String depth;
-
-
-
+    private String name;
+    private String line;
     private boolean hasConnection;
 
-    public Station(String nameStation) {
-        this.nameStation = nameStation;
-        this.numberLine = numberLine;
-        this.dateOpen = dateOpen;
-        this.depth = depth;
-    }
-
-    public void setNameStation(String nameStation) {
-        this.nameStation = nameStation;
-    }
-
-    public void setNumberLine(String numberLine) {
-        this.numberLine = numberLine;
-    }
-
-    public void setDateOpen(String dateOpen) {
-        this.dateOpen = dateOpen;
-    }
-
-    public void setDepth(String depth) {
-        this.depth = depth;
-    }
-
-    public void setHasConnection(boolean hasConnection) {
+    public Station(String name, String line, boolean hasConnection) {
+        this.name = name;
+        this.line = line;
         this.hasConnection = hasConnection;
-    }
-
-    public String getNameStation() {
-        return nameStation;
-    }
-
-    public String getNumberLine() {
-        return numberLine;
-    }
-
-    public String getDateOpen() {
-        return dateOpen;
-    }
-
-    public String getDepth() {
-        return depth;
-    }
-
-    public boolean getHasConnection() {
-        return hasConnection;
     }
 
     @Override
     public String toString() {
         return "Station{" +
-                "nameStation='" + nameStation + '\'' +
-                ", numberLine='" + numberLine + '\'' +
-                ", dateOpen='" + dateOpen + '\'' +
-                ", depthStation='" + depth + '\'' +
-                '}';
+                "nameStation='" + name + '\'' +
+                ", numberLine='" + line + '\'' +
+                ", depthStation='" + hasConnection + '\''+'}';
     }
 
 
