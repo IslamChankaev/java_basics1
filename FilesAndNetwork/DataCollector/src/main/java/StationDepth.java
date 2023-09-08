@@ -7,6 +7,14 @@ public class StationDepth {
         this.depth = depth;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public String getDepth() {
+        return depth;
+    }
+
     @Override
     public String toString() {
         return "StationDepth{" +

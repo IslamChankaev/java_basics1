@@ -1,15 +1,18 @@
-import java.io.File;
-import java.util.ArrayList;
-
+import org.json.simple.JSONObject;
 public class Main {
     public static void main(String[] args){
-       Datas datas = new Datas();
-       ArrayList<File> fileList = new ArrayList<>();
-       datas.searchFile(new File("/Users/islamcankaev/Downloads/data"),fileList);
-       for (File file : fileList){
-           System.out.println(file.getAbsolutePath());
-       }
+            String pathMapMoscow = "data/map.json";
+            String pathStationsInfo = "data/stations.json";
 
+            JsonMoscowMap mapMoscow = new JsonMoscowMap();
+            JsonStationsInfo stationsInfo = new JsonStationsInfo();
+
+            JSONObject objMapMoscow = mapMoscow.getMainObject();
+            JSONObject objStationsInfo = stationsInfo.getMainObject();
+
+            JsonWriter.writer(objMapMoscow, pathMapMoscow);
+            JsonWriter.writer(objStationsInfo, pathStationsInfo);
     }
-
 }
+
+
