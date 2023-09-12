@@ -7,7 +7,7 @@ import java.util.List;
 public class JsonStationsInfo {
     private JSONObject mainObject;
     private JSONArray stationsArray;
-    private String mainKey = "stations";
+    private final String mainKey = "stations";
 
     private ParseHtmlPage parseHtmlPage = new ParseHtmlPage();
     private ParseJsonFile parseJsonFile = new ParseJsonFile();
@@ -34,14 +34,15 @@ public class JsonStationsInfo {
                 }
             for (int dateIndex = 0; dateIndex < stationDates.size(); dateIndex++) {
                 if (stationDates.get(dateIndex).getName().equals(etalonName)) {
-                    obj.put("date", stationDates.get(dateIndex).getDate());
+                    String dateStation = stationDates.get(dateIndex).getDate();
+                    obj.put("date", dateStation);
                 }
             }
-
             for (int depthIndex = 0; depthIndex < stationsDepth.size(); depthIndex++) {
                 if (stationsDepth.get(depthIndex).getName().equals(etalonName)
                         && stationsDepth.get(depthIndex).getDepth() != "-0") {
-                    obj.put("depth", stationsDepth.get(depthIndex).getDepth());
+                    String depthStation = stationsDepth.get(depthIndex).getDepth();
+                    obj.put("depth", depthStation);
                 }
             }
             obj.put("hacConnection", stations.get(stationIndex).getHasConnection());
@@ -50,6 +51,7 @@ public class JsonStationsInfo {
         mainObject.put(mainKey, stationsArray);
         return mainObject;
     }
+
     public JsonStationsInfo() {
         createJsonObject();
     }

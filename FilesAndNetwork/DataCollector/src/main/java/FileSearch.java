@@ -1,9 +1,7 @@
 import java.io.File;
-import java.util.List;
-
 public class FileSearch {
 
-    private final String folderPath = "stations-data/";
+    private final String folderPath = "/Users/islamcankaev/Downloads/data";
     private String JSONFilesAbsolutePath;
     private String CSVFilesAbsolutePath;
 

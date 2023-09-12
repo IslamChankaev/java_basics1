@@ -19,7 +19,7 @@ public class JsonMoscowMap {
                 stationsPerLine.put(stations.get(i).getLine(), "");
             }
             stationsPerLine.put(stations.get(i).getLine(),
-                    stationsPerLine.get(stations.get(i).getLine()) + " " + stations.get(i).getName());
+                    stationsPerLine.get(stations.get(i).getLine()) + "\n " + stations.get(i).getName());
             }
         return stationsPerLine;
     }
@@ -42,8 +42,8 @@ public class JsonMoscowMap {
         linesArrayJson = new JSONArray();
         for (int i = 0; i < lines.size(); i++) {
             JSONObject obj = new JSONObject();
-            obj.put("number", lines.get(i).getNumber());
             obj.put("name", lines.get(i).getName());
+            obj.put("number", lines.get(i).getNumber());
             linesArrayJson.add(obj);
         }
 

@@ -2,8 +2,6 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
-
-import javax.sound.sampled.Line;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -22,7 +20,7 @@ public class ParseHtmlPage {
             PrintWriter writer = new PrintWriter(pathToHtml);
             writer.write(htmlFile.outerHtml());
             writer.close();
-            } catch (Exception e) {
+            } catch (IOException e) {
             e.printStackTrace();
         }
     }

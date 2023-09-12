@@ -2,7 +2,6 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -24,14 +23,15 @@ public class ParseJsonFile {
                 jsonString.add(Files.readString(Paths.get(path)));
             } catch (IOException e) {
                 e.printStackTrace();
+                e.fillInStackTrace();
             }
         }
         return jsonString;
     }
-    public void parse() throws ParseException {
+    public void parse(){
         stationDepths = new ArrayList<>();
         JSONParser jsonParser = new JSONParser();
-
+        try {
         for (String string : getJsonInString()) {
             JSONArray jsonData = (JSONArray) jsonParser.parse(string);
             for (Object infoDepth : jsonData) {
@@ -42,7 +42,11 @@ public class ParseJsonFile {
                 String depth2 = depth1.replaceAll("\\?", "-0");
                 stationDepths.add(new StationDepth(name, depth2));
             }
+        }}catch (ParseException e){
+            e.fillInStackTrace();
+            e.printStackTrace();
         }
+
     }
     private void listFormatted() {
         for (int i = 0; i < stationDepths.size(); i++) {
@@ -65,11 +69,7 @@ public class ParseJsonFile {
         return stationDepths;
     }
     public ParseJsonFile(){
-        try {
-            parse();
-        } catch (ParseException e) {
-            throw new RuntimeException(e);
-        }
+        parse();
         listFormatted();
     }
 

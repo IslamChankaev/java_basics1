@@ -3,6 +3,8 @@ import com.google.gson.GsonBuilder;
 import org.json.simple.JSONObject;
 
 import java.io.FileWriter;
+import java.io.IOException;
+
 public class JsonWriter {
     public static void writer(JSONObject object, String path) {
         try {
@@ -11,7 +13,7 @@ public class JsonWriter {
             gson.toJson(object, file);
             file.flush();
             file.close();
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
