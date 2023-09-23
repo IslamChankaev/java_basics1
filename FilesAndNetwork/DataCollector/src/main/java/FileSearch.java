@@ -1,7 +1,7 @@
 import java.io.File;
-public class FileSearch {
 
-    private final String folderPath = "/Users/islamcankaev/Downloads/data";
+public class FileSearch {
+    private String folderPath = "/Users/islamcankaev/Downloads/data";
     private String JSONFilesAbsolutePath;
     private String CSVFilesAbsolutePath;
 
@@ -10,15 +10,15 @@ public class FileSearch {
         File folder = new File(folderPath);
         if (folder.isFile() && folder.getName().endsWith(".json")) {
             JSONFilesAbsolutePath += folder.getAbsolutePath() + "\n";
-            }
+        }
         try {
             File[] files = folder.listFiles();
             for (File file : files) {
                 JSONFilesAbsolutePath += getJSONFiles(file.getAbsolutePath());
-                }
-            } catch (NullPointerException e) {
-            e.fillInStackTrace();
             }
+        } catch (NullPointerException e) {
+            e.fillInStackTrace();
+        }
         return JSONFilesAbsolutePath;
     }
     private String getCSVFiles(String folderPath) {
@@ -26,25 +26,27 @@ public class FileSearch {
         File folder = new File(folderPath);
         if (folder.isFile() && folder.getName().endsWith(".csv")) {
             CSVFilesAbsolutePath += folder.getAbsolutePath() + "\n";
-            }
+        }
         try {
             File[] files = folder.listFiles();
             for (File file : files) {
                 CSVFilesAbsolutePath += getCSVFiles(file.getAbsolutePath());
-                }
-            } catch (NullPointerException e) {
-            e.fillInStackTrace();
             }
+        } catch (NullPointerException e) {
+            e.fillInStackTrace();
+        }
         return CSVFilesAbsolutePath;
     }
     public FileSearch() {
         getJSONFiles(folderPath);
         getCSVFiles(folderPath);
     }
+
     public String getJSONFilesAbsolutePath() {
         return JSONFilesAbsolutePath;
     }
     public String getCSVFilesAbsolutePath() {
         return CSVFilesAbsolutePath;
     }
+
 }

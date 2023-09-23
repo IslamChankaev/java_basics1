@@ -34,15 +34,13 @@ public class JsonStationsInfo {
                 }
             for (int dateIndex = 0; dateIndex < stationDates.size(); dateIndex++) {
                 if (stationDates.get(dateIndex).getName().equals(etalonName)) {
-                    String dateStation = stationDates.get(dateIndex).getDate();
-                    obj.put("date", dateStation);
+                    obj.put("date",stationDates.get(dateIndex).getDate());
                 }
             }
             for (int depthIndex = 0; depthIndex < stationsDepth.size(); depthIndex++) {
                 if (stationsDepth.get(depthIndex).getName().equals(etalonName)
                         && stationsDepth.get(depthIndex).getDepth() != "-0") {
-                    String depthStation = stationsDepth.get(depthIndex).getDepth();
-                    obj.put("depth", depthStation);
+                    obj.put("depth",stationsDepth.get(depthIndex).getDepth());
                 }
             }
             obj.put("hacConnection", stations.get(stationIndex).getHasConnection());

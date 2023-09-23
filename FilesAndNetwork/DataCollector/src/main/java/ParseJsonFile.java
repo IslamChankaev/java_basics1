@@ -23,14 +23,13 @@ public class ParseJsonFile {
                 jsonString.add(Files.readString(Paths.get(path)));
             } catch (IOException e) {
                 e.printStackTrace();
-                e.fillInStackTrace();
             }
         }
         return jsonString;
     }
     public void parse(){
-        stationDepths = new ArrayList<>();
         JSONParser jsonParser = new JSONParser();
+        stationDepths = new ArrayList<>();
         try {
         for (String string : getJsonInString()) {
             JSONArray jsonData = (JSONArray) jsonParser.parse(string);
@@ -49,21 +48,21 @@ public class ParseJsonFile {
 
     }
     private void listFormatted() {
-        for (int i = 0; i < stationDepths.size(); i++) {
-            String name = stationDepths.get(i).getName();
-            Double depth = Double.parseDouble(stationDepths.get(i).getDepth());
-            for (int j = 0; j < stationDepths.size(); j++) {
-                String anotherName = stationDepths.get(j).getName();
-                Double anotherDepth = Double.parseDouble(stationDepths.get(j).getDepth());
-                if (name.equals(anotherName) && !name.equals(sameName1) && !name.equals(sameName2)) {
-                    if (depth.compareTo(anotherDepth) > 0) {
-                        stationDepths.remove(j);
-                        } else {
-                        stationDepths.remove(i);
-                    }
+      for (int i = 0; i < stationDepths.size(); i++) {
+          String name = stationDepths.get(i).getName();
+          Double depth = Double.parseDouble(stationDepths.get(i).getDepth());
+          for (int j = 0; j < stationDepths.size(); j++) {
+              String anotherName = stationDepths.get(j).getName();
+              Double anotherDepth = Double.parseDouble(stationDepths.get(j).getDepth());
+              if (name.equals(anotherName) && !name.equals(sameName1) && !name.equals(sameName2)) {
+                   if (depth.compareTo(anotherDepth) > 0) {
+                       stationDepths.remove(j);
+                       } else {
+                      stationDepths.remove(i);
                 }
-            }
-        }
+               }
+           }
+       }
     }
     public List<StationDepth> getStationsDepth() {
         return stationDepths;
