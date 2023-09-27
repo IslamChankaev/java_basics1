@@ -9,7 +9,7 @@ public class ParseCsvFile {
     private List<StationDate> stationsDates;
     public ParseCsvFile() {
         parse();
-        listFormatted();
+
     }
 
     private void parse() {
@@ -39,19 +39,7 @@ public class ParseCsvFile {
         }
         return csvLines;
     }
-    private void listFormatted() {
-        for (int i = 0; i < stationsDates.size(); i ++) {
-            String name = stationsDates.get(i).getName();
-            String date = stationsDates.get(i).getDate();
-            for (int j = 0; j <stationsDates.size(); j++) {
-                String anotherName = stationsDates.get(j).getName();
-                String anotherdate = stationsDates.get(j).getDate();
-                if (name.equals(anotherName) && date.equals(anotherdate)) {
-                    stationsDates.remove(j);
-                }
-            }
-        }
-    }
+
     public List<StationDate> getStationsDates() {
         return stationsDates;
     }

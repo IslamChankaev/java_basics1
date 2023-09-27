@@ -4,17 +4,20 @@ public class Station {
     private String line;
     private boolean hasConnection;
 
-    public Station(String name, String line, boolean hasConnection) {
+    public Station(String name, String line, Boolean hasConnection) {
         this.name = name;
         this.line = line;
         this.hasConnection = hasConnection;
     }
+
     public String getName() {
         return name;
     }
+
     public String getLine() {
         return line;
     }
+
     public boolean getHasConnection() {
         return hasConnection;
     }
@@ -24,9 +27,11 @@ public class Station {
         return "Station{" +
                 "nameStation='" + name + '\'' +
                 ", numberLine='" + line + '\'' +
-                ", depthStation='" + hasConnection + '\''+'}';
+                ", depthStation='" + hasConnection + '\'';
     }
 
 
-
 }
+
+
+
