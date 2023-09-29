@@ -38,7 +38,7 @@ public class ParseJsonFile {
                 String name = (String) stationDepth.get("station_name");
                 String depth = (String) stationDepth.get("depth");
                 String depth1 = depth.replaceAll(",", ".");
-                String depth2 = depth1.replaceAll("\\?", "-");
+                String depth2 = depth1.replaceAll("\\?", "-0");
                 stationDepths.add(new StationDepth(name, depth2));
             }
         }}catch (ParseException e){
@@ -47,13 +47,29 @@ public class ParseJsonFile {
         }
 
     }
-
+    private void listFormatted() {
+      for (int i = 0; i < stationDepths.size(); i++) {
+          String name = stationDepths.get(i).getName();
+          Double depth = Double.parseDouble(stationDepths.get(i).getDepth());
+          for (int j = 0; j < stationDepths.size(); j++) {
+              String anotherName = stationDepths.get(j).getName();
+              Double anotherDepth = Double.parseDouble(stationDepths.get(j).getDepth());
+              if (name.equals(anotherName) && !name.equals(sameName1) && !name.equals(sameName2)) {
+                   if (depth.compareTo(anotherDepth) < 0) {
+                       stationDepths.remove(j);
+                       } else {
+                      stationDepths.remove(i);
+                }
+               }
+           }
+       }
+    }
     public List<StationDepth> getStationsDepth() {
         return stationDepths;
     }
     public ParseJsonFile(){
         parse();
-
+        listFormatted();
     }
 
 
