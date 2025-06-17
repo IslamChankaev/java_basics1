@@ -22,7 +22,7 @@ public class Main {
             }
             connection.close();
             resultSet.close();
-            statement.close();
+             statement.close();
         }catch (Exception e) {
             e.printStackTrace();
         }
