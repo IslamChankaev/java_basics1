@@ -1,7 +1,5 @@
 import javax.persistence.*;
-import java.util.List;
 
-@SuppressWarnings("JpaAttributeTypeInspection")
 @Entity
 @Table(name = "Courses")
 public class Course {
@@ -13,29 +11,29 @@ public class Course {
 
     private String description;
 
-    private Integer duration;
+    private int duration;
 
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "enum")
     private CourseType type;
 
     @Column(name = "students_count")
-    private int students_count;
+    private int studentsCount;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    private Teacher teacher_id;
+    @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Teacher teacher;
 
     private int price;
 
     @Column(name = "price_per_hour")
-    private float price_per_hour;
+    private float pricePerHour;
 
-    public Teacher getTeacher_id() {
-        return teacher_id;
+    public Teacher getTeacher() {
+        return teacher;
     }
 
-    public void setTeacher_id(Teacher teacher_id) {
-        this.teacher_id = teacher_id;
+    public void setTeacher(Teacher teacher) {
+        this.teacher = teacher;
     }
 
     public int getId() {
@@ -70,15 +68,13 @@ public class Course {
         this.duration = duration;
     }
 
-    public int getStudents_count() {
-        return students_count;
+    public int getStudentsCount() {
+        return studentsCount;
     }
 
-    public void setStudents_count(int students_count) {
-        this.students_count = students_count;
+    public void setStudentsCount(int studentsCount) {
+        this.studentsCount = studentsCount;
     }
-
-
 
     public int getPrice() {
         return price;
@@ -88,11 +84,11 @@ public class Course {
         this.price = price;
     }
 
-    public float getPrice_per_hour() {
-        return price_per_hour;
+    public float getPricePerHour() {
+        return pricePerHour;
     }
 
-    public void setPrice_per_hour(float price_per_hour) {
-        this.price_per_hour = price_per_hour;
+    public void setPricePerHour(float pricePerHour) {
+        this.pricePerHour = pricePerHour;
     }
 }

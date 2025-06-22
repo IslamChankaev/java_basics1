@@ -1,49 +1,63 @@
-import javax.persistence.*;
-import java.time.LocalDate;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import java.sql.Date;
 
 @Entity
 @Table(name = "PurchaseList")
 public class PurchaseList {
 
-    private String student_name;
+    @Column(name = "student_name")
+    private String studentName;
 
-    private String course_name;
+    @Column(name = "course_name")
+    private String courseName;
 
-    @JoinColumn(name = "price")
-    private Course price;
+    private int price;
 
     @Column(name = "subscription_date")
-    private Subscriptions subscription_date;
+    private Date subscriptionDate;
+    @Id
+    private Long id;
 
-    public String getStudent_name() {
-        return student_name;
+    public String getStudentName() {
+        return studentName;
     }
 
-    public void setStudent_name(String student_name) {
-        this.student_name = student_name;
+    public void setStudentName(String studentName) {
+        this.studentName = studentName;
     }
 
-    public String getCourse_name() {
-        return course_name;
+    public String getCourseName() {
+        return courseName;
     }
 
-    public void setCourse_name(String course_name) {
-        this.course_name = course_name;
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
     }
 
-    public Course getPrice() {
+    public int getPrice() {
         return price;
     }
 
-    public void setPrice(Course price) {
+    public void setPrice(int price) {
         this.price = price;
     }
 
-    public Subscriptions getSubscription_date() {
-        return subscription_date;
+    public Date getSubscriptionDate() {
+        return subscriptionDate;
     }
 
-    public void setSubscription_date(Subscriptions subscription_date) {
-        this.subscription_date = subscription_date;
+    public void setSubscriptionDate(Date subscriptionDate) {
+        this.subscriptionDate = subscriptionDate;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getId() {
+        return id;
     }
 }

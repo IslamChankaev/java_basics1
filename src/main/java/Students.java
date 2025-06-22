@@ -14,7 +14,7 @@ public class Students {
     private int age;
 
     @Column(name = "registration_date")
-    private LocalDate registration_date;
+    private LocalDate registrationDate;
 
     public int getId() {
         return id;
@@ -40,11 +40,11 @@ public class Students {
         this.age = age;
     }
 
-    public LocalDate getRegistration_date() {
-        return registration_date;
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
     }
 
-    public void setRegistration_date(LocalDate registration_date) {
-        this.registration_date = registration_date;
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
     }
 }
