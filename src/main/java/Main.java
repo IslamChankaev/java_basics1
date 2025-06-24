@@ -1,31 +1,21 @@
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.boot.Metadata;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+
 import java.sql.*;
 
 public class Main {
     public static void main(String[] args) {
-        String url = "jdbc:mysql://localhost:3306/skilbox";
-         String user = "root";
-        String password = "12345678";
+        StandardServiceRegistry standardServiceRegistry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml").build();
+        Metadata metadata = new MetadataSources(standardServiceRegistry).getMetadataBuilder().build();
+        SessionFactory sessionFactory = metadata.getSessionFactoryBuilder().build();
 
-        try {
-             Connection connection = DriverManager.getConnection(url, user, password);
-            String query =
-                    "SELECT course_id, COUNT(*) / (MONTH(MAX(subscription_date)) - MONTH(MIN(subscription_date) + 1)) AS avg_sales_per_month " +
-                            "FROM Subscriptions " +
-                            "WHERE YEAR(subscription_date) = 2018 " +
-                            "GROUP BY course_id";
-             Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery(query);
-            while (resultSet.next()) {
-                 int courseId = resultSet.getInt("course_id");
-                double avgSalesPerMonth = resultSet.getDouble("avg_sales_per_month");
-                System.out.println("Course ID: " + courseId + ", Average Sales per Month: " + avgSalesPerMonth);
-            }
-            connection.close();
-            resultSet.close();
-            statement.close();
-        }catch (Exception e) {
-            e.printStackTrace();
-        }
+        Session session = sessionFactory.openSession();
+        sessionFactory.close();
     }
 }
 
