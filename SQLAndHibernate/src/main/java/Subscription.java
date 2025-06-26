@@ -6,9 +6,6 @@ import java.util.List;
 @Table(name = "Subscriptions")
 public class Subscription {
 
-    @Column(name = "student_id")
-    private int studentId;
-
     @Column(name = "course_id")
     private int courseId;
 
@@ -18,18 +15,12 @@ public class Subscription {
     @ManyToMany(cascade = CascadeType.ALL)
     @JoinTable(name = "Subscriptions",
             joinColumns = {@JoinColumn(name = "course_id")},
-            inverseJoinColumns = {@JoinColumn(name = "students_id")})
+            inverseJoinColumns = {@JoinColumn(name = "student_id")})
     private List<Students> students;
+
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    public int getStudentId() {
-        return studentId;
-    }
-
-    public void setStudentId(int studentId) {
-        this.studentId = studentId;
-    }
 
     public int getCourseId() {
         return courseId;

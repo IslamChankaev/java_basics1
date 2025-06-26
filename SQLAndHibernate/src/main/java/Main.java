@@ -13,8 +13,12 @@ public class Main {
                 .configure("hibernate.cfg.xml").build();
         Metadata metadata = new MetadataSources(standardServiceRegistry).getMetadataBuilder().build();
         SessionFactory sessionFactory = metadata.getSessionFactoryBuilder().build();
-
         Session session = sessionFactory.openSession();
+
+        LinkedPurchaseList linkedPurchaseList =  session.get(LinkedPurchaseList.class,
+                new LinkedPurchaseListKey());
+
+
         sessionFactory.close();
     }
 }

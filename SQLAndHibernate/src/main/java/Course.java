@@ -14,7 +14,6 @@ public class Course {
     private int duration;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "enum")
     private CourseType type;
 
     @Column(name = "students_count")
