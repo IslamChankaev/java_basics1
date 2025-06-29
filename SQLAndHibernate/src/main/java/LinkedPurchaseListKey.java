@@ -1,3 +1,5 @@
+import org.hibernate.annotations.Formula;
+
 import javax.persistence.Column;
 import java.io.Serializable;
 
@@ -8,6 +10,7 @@ public class LinkedPurchaseListKey implements Serializable {
 
     @Column(name = "course_id")
     private int courseId;
+
 
     public int getStudentId() {
         return studentId;

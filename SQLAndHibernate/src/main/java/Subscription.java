@@ -9,6 +9,9 @@ public class Subscription {
     @Column(name = "course_id")
     private int courseId;
 
+    @Column(name = "student_id")
+    private String studentId;
+
     @Column(name = "subscription_date")
     private Date subscriptionDate;
 
