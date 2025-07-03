@@ -5,7 +5,6 @@ import java.util.List;
 @Table(name = "LinkedPurchaseList")
 public class LinkedPurchaseList {
 
-
     @EmbeddedId
     private LinkedPurchaseListKey id;
 
@@ -14,12 +13,6 @@ public class LinkedPurchaseList {
 
     @Column(name = "course_id", insertable = false, updatable = false)
     private int courseId;
-
-    @Column(name = "student_name", insertable = false, updatable = false)
-    private String studentName;
-
-    @Column(name = "course_name", insertable = false, updatable = false)
-    private String courseName;
 
     public LinkedPurchaseListKey getId() {
         return id;
@@ -45,12 +38,5 @@ public class LinkedPurchaseList {
         this.courseId = courseId;
     }
 
-    public void setStudentName(String studentName) {
-        this.studentName = studentName;
-    }
-
-    public void setCourseName(String courseName) {
-        this.courseName = courseName;
-    }
 }
 
