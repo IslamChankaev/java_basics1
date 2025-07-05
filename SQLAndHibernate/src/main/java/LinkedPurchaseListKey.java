@@ -1,7 +1,7 @@
-import org.hibernate.annotations.Formula;
 
 import javax.persistence.Column;
 import java.io.Serializable;
+
 
 public class LinkedPurchaseListKey implements Serializable {
 
