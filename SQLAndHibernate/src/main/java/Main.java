@@ -3,42 +3,51 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.query.Query;
+
 import java.util.List;
 
 
 public class Main {
     public static void main(String[] args) {
-        SessionFactory factory = new Configuration().configure("hibernate.cfg.xml").buildSessionFactory();
-        Session session = factory.openSession();
-        session.beginTransaction();
-        Object result = session.createSQLQuery("SELECT 1").uniqueResult();
-        session.getTransaction().commit();
+        Configuration configuration = new Configuration().configure("hibernate.cfg.xml");
+        try (SessionFactory sessionFactory = configuration.buildSessionFactory();
+             Session session = sessionFactory.openSession()) {
 
-        Transaction transaction = session.beginTransaction();
+            Transaction transaction = session.beginTransaction();
 
-        List<PurchaseList> purchases = session.createQuery("FROM PurchaseList", PurchaseList.class).list();
+            List<PurchaseList> purchases = session.createQuery("FROM PurchaseList", PurchaseList.class).list();
 
-        for (PurchaseList purchase : purchases) {
+            for (PurchaseList purchase : purchases) {
+                Query<Students> studentQuery = session.createQuery(
+                        "FROM Students WHERE name = :name", Students.class);
+                studentQuery.setParameter("name", purchase.getStudentName());
+                Students student = studentQuery.uniqueResult();
 
-            Students students = (Students) session.createQuery("FROM Students WHERE name = :name")
-                    .setParameter("name", purchase.getStudentName())
-                    .uniqueResult();
-            Course course = (Course) session.createQuery("FROM Course WHERE name = :name")
-                    .setParameter("name", purchase.getCourseName())
-                    .uniqueResult();
+                Query<Course> courseQuery = session.createQuery(
+                        "FROM Course WHERE name = :name", Course.class);
+                courseQuery.setParameter("name", purchase.getCourseName());
+                Course course = courseQuery.uniqueResult();
 
-            if (students != null && course != null) {
+                if (student != null && course != null) {
 
-                LinkedPurchaseList linkedPurchase = new LinkedPurchaseList();
-                LinkedPurchaseListKey id = new LinkedPurchaseListKey();
+                    LinkedPurchaseList linkedPurchase = new LinkedPurchaseList();
 
-                id.setStudentId(students.getId());
-                id.setCourseId(course.getId());
-                linkedPurchase.setId(id);
-                session.persist(linkedPurchase);
+                    LinkedPurchaseListKey key = new LinkedPurchaseListKey();
+                    key.setStudentId(student.getId());
+                    key.setCourseId(course.getId());
+                    linkedPurchase.setId(key);
+
+                    linkedPurchase.setStudent(student);
+                    linkedPurchase.setCourse(course);
+
+                    session.persist(linkedPurchase);
+                }
             }
-        }
-        session.close();
 
+            transaction.commit();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

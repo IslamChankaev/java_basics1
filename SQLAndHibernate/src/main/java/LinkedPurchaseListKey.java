@@ -1,30 +1,31 @@
 
 import javax.persistence.Column;
+import javax.persistence.Embeddable;
 import java.io.Serializable;
 
-
+@Embeddable
 public class LinkedPurchaseListKey implements Serializable {
 
     @Column(name = "student_id")
-    private int studentId;
+    private long studentId;
 
     @Column(name = "course_id")
-    private int courseId;
+    private long courseId;
 
 
-    public int getStudentId() {
+    public long getStudentId() {
         return studentId;
     }
 
-    public void setStudentId(int studentId) {
+    public void setStudentId(long studentId) {
         this.studentId = studentId;
     }
 
-    public int getCourseId() {
+    public long getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(int courseId) {
+    public void setCourseId(long courseId) {
         this.courseId = courseId;
     }
 }

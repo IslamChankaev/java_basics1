@@ -7,11 +7,7 @@ import java.util.List;
 @Table(name = "Subscriptions")
 public class Subscription {
 
-    @Column(name = "course_id")
-    private int courseId;
 
-    @Column(name = "student_id")
-    private String studentId;
 
     @Column(name = "subscription_date")
     private Date subscriptionDate;
@@ -25,14 +21,6 @@ public class Subscription {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    public int getCourseId() {
-        return courseId;
-    }
-
-    public void setCourseId(int courseId) {
-        this.courseId = courseId;
-    }
 
     public Date getSubscriptionDate() {
         return subscriptionDate;

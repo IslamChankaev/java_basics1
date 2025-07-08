@@ -9,11 +9,13 @@ public class LinkedPurchaseList {
     @EmbeddedId
     private LinkedPurchaseListKey id;
 
-    @Column(name = "student_id", insertable = false, updatable = false)
-    private int studentId;
+    @ManyToOne
+    @JoinColumn(name = "student_id",insertable=false,updatable=false)
+    private Students student;
 
-    @Column(name = "course_id", insertable = false, updatable = false)
-    private int courseId;
+    @ManyToOne
+    @JoinColumn(name = "course_id",insertable=false,updatable=false)
+    private Course course;
 
     public LinkedPurchaseListKey getId() {
         return id;
@@ -23,20 +25,20 @@ public class LinkedPurchaseList {
         this.id = id;
     }
 
-    public int getStudentId() {
-        return studentId;
+    public Students getStudent() {
+        return student;
     }
 
-    public void setStudentId(int studentId) {
-        this.studentId = studentId;
+    public void setStudent(Students student) {
+        this.student = student;
     }
 
-    public int getCourseId() {
-        return courseId;
+    public Course getCourse() {
+        return course;
     }
 
-    public void setCourseId(int courseId) {
-        this.courseId = courseId;
+    public void setCourse(Course course) {
+        this.course = course;
     }
 
 }
