@@ -1,4 +1,6 @@
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "Courses")
@@ -20,12 +22,25 @@ public class Course {
     private int studentsCount;
 
     @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "teacher_id")
     private Teacher teacher;
 
     private int price;
 
     @Column(name = "price_per_hour")
     private float pricePerHour;
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<LinkedPurchaseList> linkedPurchaseLists = new ArrayList<>();
+
+    public void addLinkedPurchaseList(LinkedPurchaseList linkedPurchaseLists ) {
+        this.linkedPurchaseLists.add(linkedPurchaseLists);
+        linkedPurchaseLists.setCourse(this);
+    }
+    public void removeLinkedPurchaseList(LinkedPurchaseList linkedPurchaseList){
+        this.linkedPurchaseLists.remove(linkedPurchaseList);
+        linkedPurchaseList.setCourse(null);
+    }
 
     public Teacher getTeacher() {
         return teacher;

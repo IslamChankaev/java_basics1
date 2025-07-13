@@ -1,6 +1,8 @@
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "Students")
@@ -16,6 +18,18 @@ public class Students {
 
     @Column(name = "registration_date")
     private LocalDate registrationDate;
+
+    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<LinkedPurchaseList> linkedPurchaseLists = new ArrayList<>();
+
+    public void addLinkedPurchaseList(LinkedPurchaseList linkedPurchaseLists ) {
+        this.linkedPurchaseLists.add(linkedPurchaseLists);
+        linkedPurchaseLists.setStudent(this);
+    }
+    public void removeLinkedPurchaseList(LinkedPurchaseList linkedPurchaseList){
+        this.linkedPurchaseLists.remove(linkedPurchaseList);
+        linkedPurchaseList.setStudent(null);
+    }
 
     public long getId() {
         return id;
