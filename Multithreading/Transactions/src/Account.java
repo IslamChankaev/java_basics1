@@ -40,6 +40,6 @@ public class Account {
 
     @Override
     public String toString() {
-        return "" + accNumber + "" + money + "" + "" +isBlocked;
+        return "Счет" + accNumber + "Баланс" + money + "рублей" + "статус блокировки" +isBlocked;
     }
 }
