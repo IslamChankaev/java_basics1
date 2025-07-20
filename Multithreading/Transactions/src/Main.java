@@ -17,6 +17,7 @@ public class Main {
                     try {
                         bank.transfer(account.getAccNumber(),account2.getAccNumber(),60000);
                         bank.transfer(account2.getAccNumber(),account.getAccNumber(),60000);
+                        bank.shortReport();
                     }catch (InterruptedException e){
                         throw new RuntimeException(e);
                     }
