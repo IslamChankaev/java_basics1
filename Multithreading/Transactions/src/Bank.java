@@ -23,7 +23,7 @@ public class Bank {
      * метод isFraud. Если возвращается true, то делается блокировка счетов (как – на ваше
      * усмотрение)
      */
-    public void transfer(String fromAccountNum, String toAccountNum, long amount) throws InterruptedException {
+    public synchronized void transfer(String fromAccountNum, String toAccountNum, long amount) throws InterruptedException {
         if(getBalance(fromAccountNum) >= amount) {
             if(amount > 50000) {
                 boolean isBlocked = isFraud(fromAccountNum, toAccountNum, amount);
