@@ -1,6 +1,4 @@
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
@@ -9,59 +7,37 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class SiteMapGenerator {
-    private final String baseUrl;
-    private final String outputFile;
-    private final Set<String> visitedUrls = ConcurrentHashMap.newKeySet();
-    private final ExecutorService executorService;
-    private final AtomicInteger activeTasks = new AtomicInteger(0);
-    private final BufferedWriter writer;
+    public static final String baseUrl = "https://skillbox.ru";
+    public static final String outputFile = "file.txt";
+    public static final int MAX_THREADS = 15;
+    public static final int MAX_DEPTH = 2;
+    public static final int TIMEOUT_MS = 10000;
+    public static final Set<String> visitedUrls = ConcurrentHashMap.newKeySet();
+    public final ExecutorService executor = Executors.newFixedThreadPool(MAX_THREADS);
+    public final AtomicInteger activeTasks = new AtomicInteger(0);
+    public final PrintWriter writer;
 
-    public SiteMapGenerator(String baseUrl, String outputFile, int maxThreads) throws IOException {
-        this.baseUrl = normalizeUrl(baseUrl);
-        this.outputFile = outputFile;
-        this.executorService = Executors.newFixedThreadPool(maxThreads);
-        this.writer = new BufferedWriter(new FileWriter(outputFile));
-    }
-    public void generateSiteMap() throws IOException, InterruptedException {
+    public SiteMapGenerator() throws IOException {
+        this.writer = new PrintWriter(new FileWriter(outputFile));
         visitedUrls.add(baseUrl);
-        executorService.submit(new UrlProcessor(baseUrl, 0,this));
-
-        // Ждем завершения всех задач
+    }
+    public void generateSiteMap() throws InterruptedException {
+        System.out.println("🚀 Начинаем сканирование " + baseUrl);
+        long startTime = System.currentTimeMillis();
+        submitNewTask(baseUrl, 0);
         while (activeTasks.get() > 0) {
             TimeUnit.SECONDS.sleep(1);
         }
-
-        executorService.shutdown();
+        executor.shutdown();
         writer.close();
+        long duration = (System.currentTimeMillis() - startTime) / 1000;
+        System.out.printf("\n Сканирование завершено за %d сек.\n", duration);
+        System.out.printf(" Результаты сохранены в %s\n", outputFile);
+        System.out.printf(" Всего страниц: %d\n\n", visitedUrls.size());
+
+        printFileContents();
     }
 
-    public synchronized void writeUrlToFile(String url, int depth) throws IOException {
-        // Создаем отступ в зависимости от глубины
-        String indent = "\t".repeat(depth);
-        writer.write(indent + url);
-        writer.newLine();
-        writer.flush();
-    }
-
-    public boolean addVisitedUrl(String url) {
-        return visitedUrls.add(url);
-    }
-
-    public void incrementActiveTasks() {
-        activeTasks.incrementAndGet();
-    }
-
-    public void decrementActiveTasks() {
-        activeTasks.decrementAndGet();
-    }
-
-    public ExecutorService getExecutorService() {
-        return executorService;
-    }
-
-    public String getBaseUrl() {
-        return baseUrl;
-    }
     private String normalizeUrl(String url) {
         url = url.split("#")[0];
         url = url.split("\\?")[0];
@@ -69,6 +45,41 @@ public class SiteMapGenerator {
             url = url.substring(0, url.length() - 1);
         }
         return url;
+    }
+
+
+    public void submitNewTask(String url, int depth) {
+        activeTasks.incrementAndGet();
+        executor.submit(new UrlProcessor(url, depth, this));
+    }
+
+    void taskCompleted() {
+        activeTasks.decrementAndGet();
+    }
+
+    public static boolean shouldVisit(String url, int depth) {
+        return depth <= MAX_DEPTH
+                && url.startsWith(baseUrl)
+                && visitedUrls.add(url);
+    }
+
+    private void printFileContents() {
+        System.out.println("Содержимое файла " + outputFile + ":");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(outputFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.err.println("Ошибка при чтении файла результатов: " + e.getMessage());
+        }
+
+    }
+
+    synchronized void writeUrl(String url, int depth) {
+        String indent = "\t".repeat(depth);
+        writer.println(indent + url);
     }
 
 }

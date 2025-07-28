@@ -3,8 +3,6 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
 
 public class UrlProcessor implements Runnable {
     private final String url;
@@ -12,47 +10,39 @@ public class UrlProcessor implements Runnable {
     private final SiteMapGenerator siteMapGenerator;
 
     public UrlProcessor(String url, int depth, SiteMapGenerator siteMapGenerator) {
-        this.url = "https://lenta.ru";
+        this.url = url;
         this.depth = depth;
         this.siteMapGenerator = siteMapGenerator;
-        siteMapGenerator.incrementActiveTasks();
     }
 
     @Override
     public void run() {
         try {
             processUrl();
-        } catch (IOException e) {
-
+        } catch (Exception e) {
+            System.err.println("⚠️ Ошибка при обработке " + url + ": " + e.getMessage());
         } finally {
-            siteMapGenerator.decrementActiveTasks();
+            siteMapGenerator.taskCompleted();
         }
     }
 
     private void processUrl() throws IOException {
-        Document doc;
-        try {
-            doc = Jsoup.connect(url)
-                    .timeout(10000)
-                    .get();
-        } catch (IOException e) {
-            siteMapGenerator.writeUrlToFile(url, depth);
-            return;
-        }
-        Elements links = doc.select("a[href]");
-        Set<String> childUrls = new HashSet<>();
+        siteMapGenerator.writeUrl(url, depth);
+
+        if (depth >= SiteMapGenerator.MAX_THREADS) return;
+
+        Document doc = Jsoup.connect(url)
+                .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
+                .timeout(SiteMapGenerator.TIMEOUT_MS)
+                .get();
+        Elements links = doc.select("a[href^=/], a[href^=" + SiteMapGenerator.baseUrl + "]");
+
         for (Element link : links) {
-            String childUrl = link.absUrl("href");
-            childUrl = normalizeUrl(childUrl);
-            if (childUrl.startsWith(siteMapGenerator.getBaseUrl())) {
-                if (siteMapGenerator.addVisitedUrl(childUrl)) {
-                    childUrls.add(childUrl);
-                }
+            String childUrl = normalizeUrl(link.absUrl("href"));
+
+            if (siteMapGenerator.shouldVisit(childUrl, depth + 1)) {
+                siteMapGenerator.submitNewTask(childUrl, depth + 1);
             }
-        }
-        siteMapGenerator.writeUrlToFile(url, depth);
-        for (String childUrl : childUrls) {
-            siteMapGenerator.getExecutorService().submit(new UrlProcessor(childUrl, depth + 1, siteMapGenerator));
         }
     }
 
