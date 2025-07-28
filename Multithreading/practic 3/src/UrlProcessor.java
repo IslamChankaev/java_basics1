@@ -20,7 +20,7 @@ public class UrlProcessor implements Runnable {
         try {
             processUrl();
         } catch (Exception e) {
-            System.err.println("⚠️ Ошибка при обработке " + url + ": " + e.getMessage());
+            System.err.println("️ Ошибка при обработке " + url + ": " + e.getMessage());
         } finally {
             siteMapGenerator.taskCompleted();
         }

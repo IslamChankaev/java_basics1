@@ -22,7 +22,7 @@ public class SiteMapGenerator {
         visitedUrls.add(baseUrl);
     }
     public void generateSiteMap() throws InterruptedException {
-        System.out.println("🚀 Начинаем сканирование " + baseUrl);
+        System.out.println(" Начинаем сканирование " + baseUrl);
         long startTime = System.currentTimeMillis();
         submitNewTask(baseUrl, 0);
         while (activeTasks.get() > 0) {
