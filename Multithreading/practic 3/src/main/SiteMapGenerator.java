@@ -7,7 +7,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class SiteMapGenerator {
-    public static final String baseUrl = "https://skillbox.ru";
+    public static final String baseUrl = "https://sendel.ru/";
     public static final String outputFile = "file.txt";
     public static final int MAX_THREADS = 15;
     public static final int MAX_DEPTH = 2;
