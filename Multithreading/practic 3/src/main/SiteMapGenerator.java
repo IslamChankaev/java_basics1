@@ -38,15 +38,6 @@ public class SiteMapGenerator {
         printFileContents();
     }
 
-    private String normalizeUrl(String url) {
-        url = url.split("#")[0];
-        url = url.split("\\?")[0];
-        if (url.endsWith("/")) {
-            url = url.substring(0, url.length() - 1);
-        }
-        return url;
-    }
-
 
     public void submitNewTask(String url, int depth) {
         activeTasks.incrementAndGet();

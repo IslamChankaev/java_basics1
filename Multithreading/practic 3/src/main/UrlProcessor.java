@@ -40,7 +40,7 @@ public class UrlProcessor implements Runnable {
         for (Element link : links) {
             String childUrl = normalizeUrl(link.absUrl("href"));
 
-            if (siteMapGenerator.shouldVisit(childUrl, depth + 1)) {
+            if (SiteMapGenerator.shouldVisit(childUrl, depth + 1)) {
                 siteMapGenerator.submitNewTask(childUrl, depth + 1);
             }
         }
