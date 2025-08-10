@@ -1,5 +1,3 @@
-package main.java;
-
 import java.io.*;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
