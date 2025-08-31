@@ -1,77 +1,66 @@
 package com.springexample.service;
 
-import com.springexample.News;
+import com.springexample.entity.News;
 import org.springframework.stereotype.Service;
 
+import com.springexample.entity.Category;
+import com.springexample.repository.NewsRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class NewsService {
 
-    private final Map<Long, News> newsStorage = new ConcurrentHashMap<>();
-    private final AtomicLong idCounter = new AtomicLong(1);
+    private final NewsRepository newsRepository;
+    private final CategoryService categoryService;
 
-    public News getById(Long id) {
-        News news = newsStorage.get(id);
-        if (news == null) {
-            throw new RuntimeException("Новость с id " + id + " не найдена");
-        }
-        return news;
+    @Autowired
+    public NewsService(NewsRepository newsRepository, CategoryService categoryService) {
+        this.newsRepository = newsRepository;
+        this.categoryService = categoryService;
     }
 
-    public List<News> getAll() {
-        return new ArrayList<>(newsStorage.values());
+    public List<News> getAllNews() {
+        return newsRepository.findAllByOrderByDateDesc();
     }
 
-    public News create(News news) {
-        Long newId = idCounter.getAndIncrement();
-        news.setId(newId);
+    public News getNewsById(Long id) {
+        return newsRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Новость с id " + id + " не найдена"));
+    }
 
-        // Если дата не установлена, устанавливаем текущее время
+    public News createNews(News news) {
+        // Проверяем существование категории
+        Category category = categoryService.getCategoryById(news.getCategory().getId());
+        news.setCategory(category);
+
         if (news.getDate() == null) {
             news.setDate(Instant.now());
         }
 
-        newsStorage.put(newId, news);
-        return news;
+        return newsRepository.save(news);
     }
 
-    public News update(News news) {
-        Long id = news.getId();
-        if (id == null) {
-            throw new RuntimeException("ID новости не может быть null");
-        }
+    public News updateNews(News news) {
+        News existingNews = getNewsById(news.getId());
 
-        if (!newsStorage.containsKey(id)) {
-            throw new RuntimeException("Новость с id " + id + " не найдена");
-        }
+        // Проверяем существование новой категории
+        Category category = categoryService.getCategoryById(news.getCategory().getId());
 
-        // Сохраняем оригинальную дату создания
-        News existingNews = newsStorage.get(id);
-        news.setDate(existingNews.getDate());
+        existingNews.setTitle(news.getTitle());
+        existingNews.setText(news.getText());
+        existingNews.setCategory(category);
 
-        newsStorage.put(id, news);
-        return news;
+        return newsRepository.save(existingNews);
     }
 
-    public void deleteById(Long id) {
-        if (!newsStorage.containsKey(id)) {
-            throw new RuntimeException("Новость с id " + id + " не найдена");
-        }
-        newsStorage.remove(id);
+    public void deleteNews(Long id) {
+        News news = getNewsById(id);
+        newsRepository.delete(news);
     }
 
-    public void clearStorage() {
-        newsStorage.clear();
-        idCounter.set(1);
-    }
-
-    public int getNewsCount() {
-        return newsStorage.size();
+    public List<News> getNewsByCategory(Long categoryId) {
+        return newsRepository.findByCategoryIdOrderByDateDesc(categoryId);
     }
 }

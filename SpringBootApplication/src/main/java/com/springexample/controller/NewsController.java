@@ -1,6 +1,6 @@
 package com.springexample.controller;
 
-import com.springexample.News;
+import com.springexample.entity.News;
 import com.springexample.service.NewsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,28 +20,26 @@ public class NewsController {
         this.newsService = newsService;
     }
 
+    @GetMapping
+    public ResponseEntity<List<News>> getAllNews() {
+        return ResponseEntity.ok(newsService.getAllNews());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<News> getNewsById(@PathVariable Long id) {
         try {
-            News news = newsService.getById(id);
-            return ResponseEntity.ok(news);
+            return ResponseEntity.ok(newsService.getNewsById(id));
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }
     }
 
-    @GetMapping
-    public ResponseEntity<List<News>> getAllNews() {
-        List<News> newsList = newsService.getAll();
-        return ResponseEntity.ok(newsList);
-    }
-
     @PostMapping
     public ResponseEntity<News> createNews(@RequestBody News news) {
         try {
-            News createdNews = newsService.create(news);
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdNews);
-        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(newsService.createNews(news));
+        } catch (RuntimeException e) {
             return ResponseEntity.badRequest().build();
         }
     }
@@ -49,8 +47,7 @@ public class NewsController {
     @PutMapping
     public ResponseEntity<News> updateNews(@RequestBody News news) {
         try {
-            News updatedNews = newsService.update(news);
-            return ResponseEntity.ok(updatedNews);
+            return ResponseEntity.ok(newsService.updateNews(news));
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }
@@ -59,8 +56,17 @@ public class NewsController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteNews(@PathVariable Long id) {
         try {
-            newsService.deleteById(id);
+            newsService.deleteNews(id);
             return ResponseEntity.noContent().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<List<News>> getNewsByCategory(@PathVariable Long categoryId) {
+        try {
+            return ResponseEntity.ok(newsService.getNewsByCategory(categoryId));
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }
